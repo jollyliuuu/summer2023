@@ -1,0 +1,125 @@
+\documentclass{ctexart}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{作业二: shell脚本编写}
+
+\author{刘嘉丽 \\ 信息与计算科学 3200101818}
+
+\begin{document}
+
+\maketitle
+选取了page48的“Returning a Value”实验，主要内容包含：定义函数、while语句、if语句、case语句等。
+
+\section{代码描述}
+\subsection{函数}
+
+\begin{verbatim}
+#!/bin/sh(red)
+\end{verbatim}
+
+  \#!告诉系统同一行上紧跟在它后面的参数是用来执行的程序，/bin/sh是默认的shell程序。
+
+\begin{verbatim}
+yes_or_no()
+{...}
+\end{verbatim}
+
+定义一个名叫yes\_or\_no的函数，当后续执行到yes\_or\_no时，会返回到函数的后面继续执行。
+
+\begin{verbatim}
+echo "Is your name $* ?" 
+\end{verbatim}
+
+\$*为参数变量，列出所有参数，参数之间用环境变量IFS中的第一个字符隔开。
+
+\begin{verbatim}
+while true
+do...
+done
+\end{verbatim}
+
+其中ture为condition，当条件成立时执行do后面的命令。
+
+\begin{verbatim}
+echo -n "Enter yes or no: "
+\end{verbatim}
+
+echo -n用来去掉换行符。
+
+\begin{verbatim}
+	read x
+	case “$x” in
+	    y | yes ) return 0;;
+	    n | no ) return 1;;
+	    * ) echo “Answer yes or no”
+	esac	
+\end{verbatim}
+
+读取输入的字符串并与各字符串依次进行比较。|表示或者，若输入字符为y或者yes则返回0,若为n或no则返回1,否则输出Answer yes or not。\par
+注意esac前的语句使用双分号（;;），由于最后一个分号后面没有其他的case模式需要考虑了，所以最后一个双分号可以省略。\par
+
+\subsection{主程序}
+
+\begin{verbatim}
+echo "Original parameters are $*"
+if yes_or_no "$1"
+then
+    echo "Hi $1, nice name"
+else
+    echo "Never mind"
+fi
+exit 0
+\end{verbatim}
+
+其中\$1被替换成第一个参数，然后传递给函数yes\_or\_no，函数运行后返回一个值。\par
+if结构根据返回的值执行后续语句。
+
+\section{运行结果}
+
+\subsection{结果1}
+
+\begin{verbatim}
+$ ./homework2.sh Rick Neil
+Original parameters are Rick Neil
+Is your name Rick ?
+Enter yes or no: yes
+Hi Rick, nice name
+\end{verbatim}
+
+\subsection{结果2}
+
+\begin{verbatim}
+$ ./homework2.sh Rick Neil
+Original parameters are Rick Neil
+Is your name Rick ?
+Enter yes or no: no
+Never mind
+\end{verbatim}
+
+\subsection{结果3}
+\begin{verbatim}
+$ ./homework2.sh Rick Neil
+Original parameters are Rick Neil
+Is your name Rick ?
+Enter yes or no: No 
+Answer yes or no
+\end{verbatim}
+
+\subsection{改善函数}
+
+注意到结果3中由于case函数中仅仅包含了no和n，所以No不能被识别。同样的Yes、Y等也不能被识别。为了改善可以把case函数改成以下：
+\begin{verbatim}
+	read x
+	case “$x” in
+	    [yY] | [Yy][Ee][Ss] ) return 0;;
+	    [Nn] | [Nn][Oo] ) return 1;;
+	    * ) echo “Answer yes or no”
+	esac	
+\end{verbatim}
+
+这样就允许了更多的答案。
+
+
+\end{document}

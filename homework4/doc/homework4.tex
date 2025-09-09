@@ -1,0 +1,154 @@
+\documentclass[12pt, a4paper, oneside]{ctexart}
+\usepackage{subfigure, amsmath, amsthm, amssymb, appendix, bm, graphicx, hyperref, mathrsfs}
+
+\title{\textbf{Mandelbrot Set 的生成和探索}}
+\author{刘嘉丽 \\ 信息与计算科学 3200101818}
+\date{\today}
+\linespread{1.5}
+
+\renewcommand{\abstractname}{\Large\textbf{摘要}}
+
+\begin{document}
+
+\maketitle
+
+\setcounter{page}{0}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+    Mandelbrot集合, 曾被称为"上帝的指纹",以数学家Mandelbrot命名。通过分析其数学理论、实现算法、选取不同变量得到数值算例,可以对其进行进一步分析。
+    \par\textbf{关键词：}Mandelbrot;曼德勃罗特;C++;
+\end{abstract}
+
+\section{引言}
+
+Mandelbrot集合是在复数平面上组成分形的点的集合，是曼德勃罗教授在二十世纪七十年代发现的,以数学家Mandelbrot命名。\par
+图像Mandelbrot集合的边缘无限放大，可以不断看到各种各样的分形结构。\par
+只要计算的点足够多，不管把图案放大多少倍，都能显示出更加复杂的局部，这些局部既与整体不同，又有某种相似的地方。图案具有无穷无尽的细节和自相似性。
+
+\section{问题的背景介绍}
+
+对于收敛公式:
+\begin{equation}
+Z_{n+1} = Z_n^2 + C \label{diedai}
+\end{equation}
+
+其中C是一个复数。\par
+对于每一个C，从 0 开始对Z进行迭代。得到的序列中，元素的模$\lvert Z_n \rvert$或发散至无穷大,或停留在有限半径的圆盘内。\par
+使得以上序列不发散的C就属于Mandelbrot集合。\par
+
+\section{数学理论}
+
+在复平面上，将所有属于Mandelbrot集合的点标记为黑色，将所有不属于集合的点标记成白色,或者更进一步按照其发散速度赋予不同的颜色，就可以得到Mandelbrot的图像。\par
+Mandelbrot Set 有以下一个重要的定理:\par
+\newtheorem{theorem}{定理}
+\begin{theorem}
+  若$C \in Mandelbrot Set$,则$\lvert C \rvert < 2 $
+ \end{theorem}
+基于以上定理,可以表达Mandelbrot集合的代码。
+\section{算法}
+\begin{verbatim}
+Choose a maximal iteration number N
+For each pixel p of the image:
+  Let c be the complex number represented by p
+  Let z be a complex variable
+  Set z to 0
+  Do the following N times:    
+    If |z|>2 then color the pixel white, end this loop prematurely, go to the next pixel
+    Otherwise replace z by z*z+c
+  If the loop above reached its natural end: color the pixel p in black
+  Go to the next pixel
+\end{verbatim}
+
+\section{数值算例}
+
+易知影响Mandelbrot分形图精度的变量有两个:
+\begin{itemize}
+\item 像素点:由所设width和height决定。
+\item 迭代次数 N
+\end{itemize}
+  
+\begin{enumerate}
+\item \textbf{改变像素点}\par
+  输入命令make,在文件夹bin下生成可执行文件test。\par
+  确定迭代次数:N = 100不变,分别运行:
+\begin{verbatim}
+./test test1.bmp 0.0 0.0 3.0
+./test test2.bmp 0.0 0.0 1.5
+./test test3.bmp 0.0 0.0 0.75
+\end{verbatim}
+
+可得以下图1中(a)(b)(c):
+\begin{figure}[htbp]
+  \centering
+  \subfigure[dimension = 3.0]{
+    \begin{minipage}[1]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/test1.bmp}
+      \end{minipage}
+  }
+  \subfigure[dimension = 1.5]{
+    \begin{minipage}[2]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/test2.bmp}
+      \end{minipage}
+  }
+  \subfigure[dimension = 0.75]{
+    \begin{minipage}[3]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/test3.bmp}
+      \end{minipage}
+  }
+  \caption{改变dimension}
+  \linespread{1.3}
+  由图可见,随着边缘无限放大，可以不断看到各种各样的分形结构.
+\end{figure}
+
+\item \textbf{改变迭代次数}\par
+  类似,通过固定dimension和原点坐标,改变迭代次数N = 100/30/10,分别执行以下:
+\begin{verbatim}
+./test testa.bmp 0.0 0.45 1.0
+./test testb.bmp 0.0 0.45 1.0
+./test testc.bmp 0.0 0.45 1.0
+\end{verbatim}
+
+  可以得到以下图1中(a)(b)(c):
+\begin{figure}[htbp]
+  \centering
+  \subfigure[N = 100]{
+    \begin{minipage}[1]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/testa.bmp}
+      \end{minipage}
+  }
+  \subfigure[N = 30]{
+    \begin{minipage}[2]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/testb.bmp}
+      \end{minipage}
+  }
+  \subfigure[N =10]{
+    \begin{minipage}[3]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.08]{./image/testc.bmp}
+    \end{minipage}
+  }
+  \caption{改变迭代次数}
+   \linespread{1.3}
+    由图可见,随着迭代次数减少,边缘的分支越来越少,精度越来越低.
+\end{figure}
+\end{enumerate}
+
+\section{结论}
+
+Mandelbrot Set是通过简单的数学迭代\eqref{diedai}收敛得到的C的集合,将屏幕上的像素映射为坐标系中的一点,并加以判断、绘色,就得到了美丽的分形图。\par
+通过算法实现可以得到不同像素、坐标、迭代 次数下的Mandelbrot分形图。图中的边缘具有各种精细、复杂分支,随着边缘无限放大，可以不断看到各种各样的分形结构。随着迭代次数的增加,图片的精细度更高、分支更加复杂。\par
+理论上如果使得迭代次数趋向无穷,则可以得到完全精确的Mandelbrot分形图。
+
+\bibliographystyle{plain}
+\cite{The_beauty_of_fractals}
+\cite{The_science_of_fractal_images}
+\bibliography{./doc/quote}
+
+\end{document}

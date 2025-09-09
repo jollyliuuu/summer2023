@@ -1,0 +1,73 @@
+\documentclass{ctexart}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{作业一: 带皮亚诺余项的泰勒定理的叙述与证明}
+
+
+\author{刘嘉丽 \\ 信息与计算科学 3200101818}
+
+\begin{document}
+
+\maketitle
+
+如果函数$f(x)$在$x=x_{0}$处可微且各阶导数存在，则它在该点处的函数值可以写成多项式的形式（泰勒多项式）。
+
+泰勒公式的余项有两类：一类是定性的皮亚诺余项，另一类是定量的拉格朗日余项。\par
+其中皮亚诺余项通常在不需要定量讨论余项时使用（如求未定式极限及估计无穷小阶数等问题)
+\section{问题描述}
+问题叙述如下:
+
+对于任一 n 次多项式\\
+\begin{equation}
+p_{n}(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)^2 + ... + a_n(x-x_n)^n \label{pn}
+\end{equation}
+逐次求其在点$x_0$的各阶导数:
+\begin{equation}
+p_{n}(x_0) = a_0,p_{n}'(x_0) = a_1,p_{n}''(x_0) = 2!a_2,...,p_{n}^{(n)}(x_0) = n!a_n\label{pnx0}
+\end{equation}
+即
+\begin{equation}
+a_0 = p_{n}(x_0),a_1 = \frac{p_{n}'(x_0)}{1!},a_2 = \frac{p_{n}''(x_0)}{2!},...,a_n = \frac{p_{n}^{(n)}(x_0)}{n!}\label{an}
+\end{equation}
+由此可见，多项式$p_{n}(x)$的各项系数由其在点$x_0$的各阶导数值所唯一确定
+
+设它在点$x_{0}$存在直到$n$阶的导数。由这些导数构造一个$n$次多项式
+\begin{equation}
+T_{n}(x) =  f(x_0) + \frac{f'(x_0)}{1!}(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 + ... + \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n \label{Tnx}
+\end{equation}
+\eqref{Tnx}称为函数$f$在点$x_0$d Taylor多项式。
+\begin{equation}
+\frac{f^{(k)}(x_0)}{k!}(k = 1,2,...,n) \label{Tnxa}
+\end{equation}
+\eqref{Tnxa} 称为Taylor系数。
+则有
+\begin{equation}
+f(x) = T^n(x)+o((x-x_0)^n) \label{peano}
+\end{equation}
+\section{证明}
+设
+\begin{equation}
+R_{n}(x) = f(x) - T^n(x),Q_{n}(x) = (x-x_{0})^n
+\end{equation}
+由\eqref{Tnxa},
+\begin{align}
+R_{n}(x_0) = R_{n}'(x_0) = ... = R_{n}^{(n)}(x_0)=0\\
+Q_{n}(x_0) = Q_{n}'(x_0) = ... = Q_{n}^{(n-1)}(x_0)=0,R_{n}^{n}(x_0)=n!
+\end{align}
+因为$f^{(n)}(x_0)$存在，所以在点$x_0$的某邻域$U^{o}(x_0)$上$f$存在$n-1$阶导数。当$x \in U^{o}(x_0)$且$x \to x_0$时，允许使用洛必达法则$n-1$次。
+\begin{align}
+lim_{x\to x_0} \frac{R_{n}(x)}{Q_{n}(x)}
+= &lim_{x\to x_0} \frac{R_{n}'(x)}{Q_{n}'(x)}
+= ...
+=lim_{x\to x_0} \frac{R_{n}^{(n-1)}(x)}{Q_{n}^{(n-1)}(x)}\\
+&= lim_{x\to x_0} \frac{f^{(n-1)}(x)-f^{(n-1)}(x_0)-f^{(n)}(x_0)(x-x_0)}{n(n-1)...2(x-x_0)}\\
+&= \frac{1}{n!}lim_{x \to x_0}[\frac{f^{(n-1)}(x)-f^{(n-1)}(x_0)}{x-x_0} - f^{(n)}(x_0)]\\
+&= 0.
+\end{align}
+其中$R_{n}(x) = f(x) - T_{n}(x)$称为泰勒公式的余项，形如$o((x-x_0)^n)$的余项称为Peano余项。
+
+
+
+\end{document}

@@ -1,0 +1,210 @@
+\documentclass{beamer}
+\usepackage{ctex,subfigure, amsmath, amsthm, amssymb, appendix, bm, graphicx, hyperref, mathrsfs,tikz}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric}
+\usetheme{Madrid}
+
+\title{Julia集的分析和探索}
+\author{Liu Jiali}
+\centering
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Content}
+\begin{itemize}
+\item 引言 
+\item Mandelbrot Set和Julia Set
+\item 数学理论和两个定理
+\item 应用算法
+\item 数值实例
+\item 结论
+\end{itemize}
+\end{frame}
+
+\begin{frame}{引言}
+ \begin{itemize}
+ \item 曼德博集合(Mandelbrot Set)与朱利亚集合(Julia Set)都是在复平面上形成分形的点的集合。分别以数学家伯努瓦·曼德勃罗(Benoit Mandelbrot)和加斯顿·朱利亚（Gaston Juli)的名字命名。
+\end{itemize}
+  \begin{block}{收敛公式}
+  \begin{equation}
+Z_{n+1} = Z_n^2 + C \label{diedai}
+  \end{equation}
+  \end{block}
+  \begin{itemize}
+  \item 其中C是一个复数。
+  \item 对于每一个C，从 0 开始对Z进行迭代。
+  \item 得到的序列中，元素的模$\lvert Z_n \rvert$或发散至无穷大,或停留在有限半径的圆盘内。
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Mandelbrot Set 和 Julia Set}
+  \begin{block}{Mandelbrot Set}
+    任取一个C，若得到的序列中$\lvert z_n \rvert  $收敛，则$C \in Mandelbrot \; Set $\par
+  \end{block}
+  
+  \begin{block}{Julia Set}
+    确定一个常数C（假定$\lvert C \rvert < 2 $），若得到的序列中$\lvert z_n \rvert  $收敛，则序列$\{z_0,z_1,...,z_n\} \subset Julia \; Set$
+  \end{block}
+  \begin{itemize}
+    \item 简单来说,Mandelbrot Set和Julia Set是根据相同的迭代公式$Z_{n+1} = Z_n^2 + C$ 中的不同变量生成的集合。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{数学理论和两个定理}
+\begin{block}{定理1}
+    若${\lvert z_n \rvert}$收敛,则对于任意n,$\lvert z_n \rvert < 2 $
+ \end{block}
+ \begin{block}{定理2}
+   若由C得到的$\{z_0,z_1,\cdots,z_n\} \subset Julia \; Set$，当且仅当$C \in Mandelbrot \; Set$
+ \end{block}
+ 基于以上定理,可以表达Mandelbrot和Julia集合的代码。
+\end{frame}
+
+\begin{frame}{Mandelbrot Set算法}
+  \begin{tikzpicture}[node distance=10pt]
+  \node[draw, rounded corners]                        (start)   {设置迭代次数N};
+  \node[draw, below=of start]                         (step 1)  {$n=0,z=0$};
+  \node[draw, below=of step 1]                        (step 2)  {$z=z^2+C$};
+  \node[draw, diamond, aspect=2, below=of step 2]     (choice1)  {$\lvert z \rvert>2$或$n\geq N$};
+  \node[draw, right=30pt of choice1]                   (step x)  {$n=n+1$};
+  \node[draw, diamond, aspect=2, below=of choice1]     (choice2)  {$n=N$};
+   \node[draw, right=30pt of choice2]                   (step y)  {white};
+  \node[draw, rounded corners, below=20pt of choice2]  (end)     {black};
+  
+  \draw[->] (start)  -- (step 1);
+  \draw[->] (step 1) -- (step 2);
+  \draw[->] (step 2) -- (choice1);
+  \draw[->] (choice1) -- node[left]  {Yes} (choice2);
+  \draw[->] (choice1) -- node[above] {No}  (step x);
+  \draw[->] (choice2) -- node[left]  {Yes} (end);
+  \draw[->] (choice2) -- node[above] {No}  (step y);
+  \draw[->] (step x) -- (step x|-step 2) -> (step 2);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Julia Set算法}
+  \begin{tikzpicture}[node distance=10pt]
+  \node[draw, rounded corners]                        (start)   {设置迭代次数N};
+  \node[draw, below=of start]                         (step 1)  {$n=0,z=0$,给定$C$};
+  \node[draw, below=of step 1]                        (step 2)  {$z=z^2+C$};
+  \node[draw, diamond, aspect=2, below=of step 2]     (choice1)  {$\lvert z \rvert>2$或$n\geq N$};
+  \node[draw, right=30pt of choice1]                   (step x)  {$n=n+1$,z所在像素black};
+  \node[draw, rounded corners, below=20pt of choice1]  (end)     {end};
+  
+  \draw[->] (start)  -- (step 1);
+  \draw[->] (step 1) -- (step 2);
+  \draw[->] (step 2) -- (choice1);
+  \draw[->] (choice1) -- node[left]  {Yes} (end);
+  \draw[->] (choice1) -- node[above] {No}  (step x);
+  \draw[->] (step x) -- (step x|-step 2) -> (step 2);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{数值算例}
+    \framesubtitle{Julia}
+\begin{figure}[htbp]
+  \centering
+  \subfigure[C = (0.3, 0.4)]{
+    \begin{minipage}[1]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test1.bmp}
+      \end{minipage}
+  }
+  \subfigure[C = (-0.75, 0.0)]{
+    \begin{minipage}[2]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test2.bmp}
+      \end{minipage}
+  }
+  \subfigure[C = (-0.123, 0.745)]{
+    \begin{minipage}[3]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test3.bmp}
+    \end{minipage}
+  }
+  \subfigure[C = (-0.391, -0.58)]{
+    \begin{minipage}[4]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test4.bmp}
+      \end{minipage}
+  }
+  \subfigure[C = (0.12, -0.34)]{
+    \begin{minipage}[5]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test5.bmp}
+      \end{minipage}
+  }
+  \subfigure[C = (2.1, 0.0)]{
+    \begin{minipage}[6]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/test6.bmp}
+    \end{minipage}
+  }
+  \caption{不同C下的Julia Set形状有较大变化}
+   \linespread{1.3}
+\end{figure}
+\begin{itemize}
+\item 注意到图（f）为不收敛时的情况。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{数值算例}
+  \framesubtitle{Mandelbrot}
+  \begin{figure}[htbp]
+  \centering
+  \subfigure[O = (0.0, 0.0)]{
+    \begin{minipage}[1]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/p1.bmp}
+      \end{minipage}
+  }
+  \subfigure[O = (0.0, 1.0]{
+    \begin{minipage}[2]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/p2.bmp}
+      \end{minipage}
+  }
+  \subfigure[O = (0.5, 0.0]{
+    \begin{minipage}[3]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/p3.bmp}
+    \end{minipage}
+  }
+  \caption{改变坐标变$(o_x,o_y)$,图形形状不变}
+\end{figure}
+  \begin{figure}[htbp]
+  \centering
+  \subfigure[N = 10]{
+    \begin{minipage}[1]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/testc.bmp}
+      \end{minipage}
+  }
+  \subfigure[N = 30]{
+    \begin{minipage}[2]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/testb.bmp}
+      \end{minipage}
+  }
+  \subfigure[N =100]{
+    \begin{minipage}[3]{.3\linewidth}
+      \centering
+      \includegraphics[scale=0.04]{./image/testa.bmp}
+    \end{minipage}
+  }
+  \caption{迭代次数增加,精度越来越高}
+\end{figure}
+
+  \end{frame}
+
+\begin{frame}{结论}
+  \begin{itemize}
+  \item Mandelbrot Set和Julia Set是根据相同的迭代公式$Z_{n+1} = Z_n^2 + C$中的不同变量生成的集合，都符合分形图的特征图。
+  \item 只要计算的点足够多，不管把图案放大多少倍，都能显示出更加复杂的局部，这些局部既与整体不同，又有某种相似的地方。图案具有无穷无尽的细节和自相似性。
+    \item 理论上如果使得迭代次数趋向无穷,则可以得到完全精确的Mandelbrot和Julia分形图。
+    \end{itemize}
+  \end{frame}
+
+\end{document}

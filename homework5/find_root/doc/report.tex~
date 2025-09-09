@@ -1,0 +1,58 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{ctex}
+\usepackage{datetime}
+\usepackage{epstopdf}
+
+\title{作业五: GSL编译、安装、实现}
+\author{刘嘉丽 \\ 信息与计算科学 3200101818}
+\date{\today}
+
+\begin{document}
+\maketitle
+介绍 Linux 工作环境。
+
+\section{概述}
+
+一维寻根算法的分类:
+\begin{itemize}
+\item \textbf{root bracketing}:gsl\_root\_fsolver
+\item \textbf{root polishing}:gsl\_root\_fdfsolver
+\end{itemize}
+在GSL中，这两种类型的算法都可以在类似的框架中使用。
+
+\section{运行}
+通过提供变量连续函数,以供查找器进行操作.\par
+例如一般二次函数:\par
+\begin{equation}
+f(x)=a x^2 + b x +c \label{1}
+\end{equation}
+当出现一下情形时停止迭代:
+\begin{itemize}
+\item 已找到一个在用户指定的精度范围内的根。
+\item 已达到用户指定的最大迭代次数。
+\item 发生错误。
+\end{itemize}
+
+\section{本题实例}
+
+roots.c使用布伦特方法的函数求解器gsl\_root\_fsolver\_brent求解方程:
+\begin{equation}
+x^2 - 5 = 0
+\end{equation}
+
+即当\eqref{1}中$a=1,b=0,c=-5$时,求函数的根。
+
+\section{迭代结果:}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[scale=0.2]{result.png}
+\caption{figure title}
+\end{figure}
+
+\end{document}
+
+
